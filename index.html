@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coalition Test - Patient Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="logo">
+      <img src="assets/images/Tech_Care.logo.png" alt="Tech.Care" />
+    </div>
+
+    <nav class="nav">
+      <a href="#">
+        <img class="nav-icon" src="assets/images/Overview.svg" alt="" />
+        <span>Overview</span>
+      </a>
+      <a href="#" class="active">
+        <img class="nav-icon" src="assets/images/Patients.svg" alt="" />
+        <span>Patients</span>
+      </a>
+      <a href="#">
+        <img class="nav-icon" src="assets/images/Schedule.svg" alt="" />
+        <span>Schedule</span>
+      </a>
+      <a href="#">
+        <img class="nav-icon" src="assets/images/Message.svg" alt="" />
+        <span>Message</span>
+      </a>
+      <a href="#">
+        <img class="nav-icon" src="assets/images/Transactions.svg" alt="" />
+        <span>Transactions</span>
+      </a>
+    </nav>
+
+    <div class="user">
+      <img
+        class="user-avatar"
+        src="assets/images/Dr%20Jose%20Simmons.png"
+        alt=""
+      />
+      <div class="user-text">
+        <p>Dr. Jose Simmons</p>
+        <span>General Practitioner</span>
+      </div>
+      <div class="user-actions" aria-label="Account actions">
+        <button type="button" class="header-icon-btn" aria-label="Settings">
+          <img src="assets/images/settings_FILL.png" alt="" />
+        </button>
+        <button type="button" class="header-icon-btn" aria-label="More options">
+          <img src="assets/images/more_vert_FILL.svg" alt="" />
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT -->
+  <div class="container">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <h3>Patients</h3>
+
+      <div class="patient-search">
+        <img
+          class="patient-search-icon"
+          src="assets/images/search_FILL.svg"
+          alt=""
+        />
+        <input
+          type="search"
+          class="patient-search-input"
+          placeholder="Search"
+          autocomplete="off"
+          aria-label="Search patients"
+        />
+      </div>
+
+      <div class="patient-list">
+
+        <div class="patient">
+          <img src="assets/images/Emily%20Williams.png" alt="" />
+          <div>
+            <p>Emily Williams</p>
+            <span>Female, 18</span>
+          </div>
+        </div>
+
+        <div class="patient">
+          <img src="assets/images/Ryan%20Johnson.png" alt="" />
+          <div>
+            <p>Ryan Johnson</p>
+            <span>Male, 45</span>
+          </div>
+        </div>
+
+        <div class="patient">
+          <img src="assets/images/Brandon%20Mitchell.png" alt="" />
+          <div>
+            <p>Brandon Mitchell</p>
+            <span>Male, 35</span>
+          </div>
+        </div>
+
+        <div class="patient active">
+          <img src="assets/images/Jessica%20Taylor.png" alt="" />
+          <div>
+            <p>Jessica Taylor</p>
+            <span>Female, 28</span>
+          </div>
+        </div>
+
+        <div class="patient">
+          <img src="assets/images/Samantha%20Johnson.png" alt="" />
+          <div>
+            <p>Samantha Johnson</p>
+            <span>Female, 56</span>
+          </div>
+        </div>
+
+        <div class="patient">
+          <img src="assets/images/Ashley%20Martinez.png" alt="" />
+          <div>
+            <p>Ashley Martinez</p>
+            <span>Female, 54</span>
+          </div>
+        </div>
+
+        <div class="patient">
+          <img src="assets/images/Olivia%20Brown.png" alt="" />
+          <div>
+            <p>Olivia Brown</p>
+            <span>Female, 32</span>
+          </div>
+        </div>
+
+        <div class="patient">
+          <img src="assets/images/Tyler%20Davis.png" alt="" />
+          <div>
+            <p>Tyler Davis</p>
+            <span>Male, 19</span>
+          </div>
+        </div>
+
+        <div class="patient">
+          <img src="assets/images/Kevin%20Anderson.png" alt="" />
+          <div>
+            <p>Kevin Anderson</p>
+            <span>Male, 30</span>
+          </div>
+        </div>
+
+        <div class="patient">
+          <img src="assets/images/Dylan%20Thompson.png" alt="" />
+          <div>
+            <p>Dylan Thompson</p>
+            <span>Male, 36</span>
+          </div>
+        </div>
+
+        <div class="patient">
+          <img src="assets/images/Nathan%20Evans.png" alt="" />
+          <div>
+            <p>Nathan Evans</p>
+            <span>Male, 58</span>
+          </div>
+        </div>
+
+        <div class="patient">
+          <img src="assets/images/Mike%20Nolan.png" alt="" />
+          <div>
+            <p>Mike Nolan</p>
+            <span>Male, 31</span>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+      <!-- DIAGNOSIS HISTORY -->
+      <section class="card diagnosis-section">
+        <div class="diagnosis-card">
+          <h1>Diagnosis History</h1>
+
+          <div class="blood-pressure-box">
+            <div>
+              <div class="chart-header">
+                <h2>Blood Pressure</h2>
+                <div class="months-select">
+                  <span>Last 6 months</span>
+                  <span class="chevron"></span>
+                </div>
+              </div>
+
+              <div class="chart-wrap">
+                <canvas id="bpChart"></canvas>
+              </div>
+            </div>
+
+            <aside class="legend-panel">
+              <div class="legend-item">
+                <div class="legend-title">
+                  <span class="dot systolic"></span>
+                  <span>Systolic</span>
+                </div>
+                <div class="reading systolic-value">160</div>
+                <div class="level">
+                  <span class="arrow-up"></span>
+                  <span class="systolic-level">Higher than Average</span>
+                </div>
+              </div>
+
+              <div class="legend-item">
+                <div class="legend-title">
+                  <span class="dot diastolic"></span>
+                  <span>Diastolic</span>
+                </div>
+                <div class="reading diastolic-value">78</div>
+                <div class="level">
+                  <span class="arrow-down"></span>
+                  <span class="diastolic-level">Lower than Average</span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <div class="stats">
+
+          <div class="stat-box">
+            <img
+              class="stat-icon"
+              src="assets/images/respiratory%20rate.png"
+              alt=""
+            />
+            <h4>Respiratory Rate</h4>
+            <p>20 bpm</p>
+            <span>Normal</span>
+          </div>
+
+          <div class="stat-box">
+            <img
+              class="stat-icon"
+              src="assets/images/temperature.png"
+              alt=""
+            />
+            <h4>Temperature</h4>
+            <p>98.6°F</p>
+            <span>Normal</span>
+          </div>
+
+          <div class="stat-box">
+            <img
+              class="stat-icon"
+              src="assets/images/HeartBPM.png"
+              alt=""
+            />
+            <h4>Heart Rate</h4>
+            <p>78 bpm</p>
+            <span>Lower than Average</span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- DIAGNOSTIC LIST -->
+      <section class="card">
+        <h2>Diagnostic List</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Problem/Diagnosis</th>
+              <th>Description</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Hypertension</td>
+              <td>Chronic high blood pressure</td>
+              <td>Under Observation</td>
+            </tr>
+
+            <tr>
+              <td>Type 2 Diabetes</td>
+              <td>Insulin resistance</td>
+              <td>Cured</td>
+            </tr>
+
+            <tr>
+              <td>Asthma</td>
+              <td>Recurrent breathing issues</td>
+              <td>Inactive</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+
+    <!-- RIGHT SIDEBAR -->
+    <aside class="profile">
+
+      <div class="profile-card">
+        <img
+          class="profile-avatar"
+          src="assets/images/Jessica%20Taylor.png"
+          alt=""
+        />
+
+        <h3>Jessica Taylor</h3>
+
+        <div class="profile-row">
+          <img
+            class="profile-row-icon"
+            src="assets/images/Date%20of%20Birth.png"
+            alt=""
+          />
+          <p><strong>Date of Birth:</strong> August 23, 1996</p>
+        </div>
+
+        <div class="profile-row">
+          <img
+            class="profile-row-icon"
+            src="assets/images/Gender.png"
+            alt=""
+          />
+          <p><strong>Gender:</strong> Female</p>
+        </div>
+
+        <div class="profile-row">
+          <img
+            class="profile-row-icon"
+            src="assets/images/contact%20info.png"
+            alt=""
+          />
+          <p><strong>Phone:</strong> (415) 555-1234</p>
+        </div>
+
+        <div class="profile-row">
+          <img
+            class="profile-row-icon"
+            src="assets/images/contact%20info.png"
+            alt=""
+          />
+          <p><strong>Emergency:</strong> (415) 555-5678</p>
+        </div>
+
+        <div class="profile-row">
+          <img
+            class="profile-row-icon"
+            src="assets/images/InsuranceIcon2.png"
+            alt=""
+          />
+          <p><strong>Insurance:</strong> Sunrise Health Assurance</p>
+        </div>
+
+        <button>Show All Information</button>
+      </div>
+
+      <div class="card">
+        <h3>Lab Results</h3>
+
+        <ul>
+          <li>Blood Tests</li>
+          <li>CT Scans</li>
+          <li>Radiology Reports</li>
+          <li>X-Rays</li>
+          <li>Urine Test</li>
+        </ul>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <!-- Step 2: Chart.js must load before script.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
