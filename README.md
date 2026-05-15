@@ -76,7 +76,7 @@ Patient data is fetched through authenticated API requests and used to dynamical
 Clone repository:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/BethelHills/coalition-test.git
 ```
 
 Open project:
